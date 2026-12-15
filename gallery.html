@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery & Receipts | Deca Kosova</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+    /* Main page */
+    body {
+        margin: 0;
+        background: #f5f4f0;
+        color: #263d35;
+    }
+
+    .media-page {
+        min-height: 100vh;
+        padding: 25px 6% 60px;
+        background: #f5f4f0;
+    }
+
+    /* Navigation */
+    .gallery-topbar {
+        background: #263d35;
+        color: white;
+        padding: 15px 6%;
+    }
+
+    .gallery-topbar .navbar {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .gallery-topbar .logo-area h1,
+    .gallery-topbar .logo-area p,
+    .gallery-topbar .nav-links a,
+    .gallery-topbar .language-toggle button {
+        color: white;
+    }
+
+    /* Page introduction */
+    .media-header {
+        max-width: 1000px;
+        margin: 0 auto 35px;
+        text-align: center;
+    }
+
+    .media-header h2 {
+        font-size: 32px;
+        margin-bottom: 10px;
+        color: #263d35;
+    }
+
+    .media-header p {
+        max-width: 700px;
+        margin: auto;
+        line-height: 1.7;
+        color: #626b65;
+    }
+
+    .media-nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .media-nav a {
+        padding: 11px 23px;
+        border-radius: 25px;
+        background: #263d35;
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .media-nav a:hover {
+        background: #496b5b;
+        transform: translateY(-2px);
+    }
+
+    /* Category sections */
+    .media-section {
+        max-width: 1100px;
+        margin: 0 auto 45px;
+        padding: 30px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 5px 22px rgba(0,0,0,.055);
+        scroll-margin-top: 25px;
+    }
+
+    .category-heading {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .category-heading h2 {
+        color: #263d35;
+        font-size: 25px;
+        margin: 0 0 10px;
+    }
+
+    .category-heading p {
+        color: #707873;
+        line-height: 1.6;
+        margin: 0 auto;
+        max-width: 700px;
+    }
+
+    .category-label {
+        display: inline-block;
+        background: #e9eee9;
+        color: #385849;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    /* Clothing photographs */
+    .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .photo-card {
+        margin: 0;
+        background: #fafaf8;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0,0,0,.07);
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    .photo-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+
+    .photo-card a {
+        display: block;
+    }
+
+    .photo-card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .photo-card figcaption {
+        padding: 13px;
+        text-align: center;
+        font-weight: 600;
+        color: #385849;
+    }
+
+    /* Receipts */
+    .receipt-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 22px;
+    }
+
+    .receipt-card {
+        background: #fafaf8;
+        border: 1px solid #e8eae6;
+        padding: 22px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .receipt-icon {
+        font-size: 35px;
+        margin-bottom: 8px;
+    }
+
+    .receipt-card h3 {
+        margin: 8px 0;
+        color: #263d35;
+        font-size: 21px;
+    }
+
+    .receipt-card p {
+        color: #707873;
+        margin-bottom: 16px;
+    }
+
+    .receipt-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .receipt-actions a {
+        display: inline-block;
+        padding: 10px 17px;
+        border-radius: 25px;
+        background: #263d35;
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .receipt-actions a:hover {
+        background: #496b5b;
+    }
+
+    .pdf-preview {
+        width: 100%;
+        height: 420px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-top: 18px;
+        background: white;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin: 35px auto 0;
+        color: #263d35;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    .sr {
+        display: none;
+    }
+
+    footer {
+        text-align: center;
+        padding: 18px;
+        background: #263d35;
+        color: white;
+    }
+
+    @media(max-width: 600px) {
+        .media-page {
+            padding: 20px 4% 40px;
+        }
+
+        .media-section {
+            padding: 18px;
+        }
+
+        .media-header h2 {
+            font-size: 26px;
+        }
+
+        .category-heading h2 {
+            font-size: 21px;
+        }
+
+        .photo-card img {
+            height: 230px;
+        }
+
+        .pdf-preview {
+            height: 350px;
+        }
+    }
+	
+/* =========================================
+   GALLERY MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 750px) {
+
+    .gallery-topbar {
+        padding: 12px 12px;
+    }
+
+    .gallery-topbar .navbar {
+        height: auto;
+        padding: 15px 5px;
+        gap: 15px;
+    }
+
+    .media-page {
+        padding: 22px 14px 40px;
+    }
+
+    .media-header {
+        padding: 0 5px;
+        margin-bottom: 25px;
+    }
+
+    .media-header h2 {
+        font-size: 27px;
+        line-height: 1.3;
+    }
+
+    .media-header p {
+        font-size: 15px;
+    }
+
+    .media-nav {
+        gap: 9px;
+    }
+
+    .media-nav a {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    .media-section {
+        padding: 20px 15px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+    }
+
+    .category-heading h2 {
+        font-size: 21px;
+        line-height: 1.35;
+    }
+
+    .category-heading p {
+        font-size: 14px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .photo-card img {
+        height: 180px;
+    }
+
+    .photo-card figcaption {
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    .receipt-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .receipt-card {
+        padding: 18px 12px;
+    }
+
+    .receipt-card h3 {
+        font-size: 20px;
+    }
+
+    .receipt-actions {
+        gap: 8px;
+    }
+
+    .receipt-actions a {
+        padding: 10px 13px;
+        font-size: 13px;
+    }
+
+    .pdf-preview {
+        height: 380px;
+        max-width: 100%;
+    }
+
+    .back-link {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+}
+
+
+/* Very small phones */
+
+@media (max-width: 400px) {
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-card img {
+        height: 240px;
+    }
+
+    .media-header h2 {
+        font-size: 24px;
+    }
+
+    .category-heading h2 {
+        font-size: 19px;
+    }
+
+    .pdf-preview {
+        height: 320px;
+    }
+
+    .media-nav a {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="gallery-topbar">
+    <nav class="navbar">
+
+        <div class="language-toggle">
+            <button onclick="changeLanguage('en')">
+                <img src="images/canadianflag.png" alt="Canada Flag">
+                English
+            </button>
+
+            <button onclick="changeLanguage('sr')">
+                <img src="images/serbianflag.png" alt="Serbia Flag">
+                Српски
+            </button>
+        </div>
+
+        <div class="logo-area">
+            <img src="images/logo.png" alt="Deca Kosova Logo">
+            <div>
+                <h1>Деца Косова</h1>
+                <p>Children of Kosovo</p>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">
+                <span class="en">Home</span>
+                <span class="sr">Почетна</span>
+            </a>
+
+            <a href="#gallery">
+                <span class="en">Gallery</span>
+                <span class="sr">Галерија</span>
+            </a>
+
+            <a href="#receipts">
+                <span class="en">Receipts</span>
+                <span class="sr">Рачуни</span>
+            </a>
+        </div>
+
+    </nav>
+</header>
+
+<main class="media-page">
+
+    <div class="media-header">
+        <h2>
+            <span class="en">Our Humanitarian Work</span>
+            <span class="sr">Наш хуманитарни рад</span>
+        </h2>
+
+        <p>
+            <span class="en">
+                A collection of our humanitarian activities, documenting
+                the assistance provided to Serbian families in Kosovo.
+            </span>
+            <span class="sr">
+                Приказ наших хуманитарних активности и помоћи
+                коју пружамо српским породицама на Косову.
+            </span>
+        </p>
+
+        <div class="media-nav">
+            <a href="#gallery">
+                <span class="en">Photographs</span>
+                <span class="sr">Фотографије</span>
+            </a>
+
+            <a href="#receipts">
+                <span class="en">Receipts & Transparency</span>
+                <span class="sr">Рачуни и транспарентност</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- CLOTHING CATEGORY -->
+    <section id="gallery" class="media-section">
+
+        <div class="category-heading">
+            <span class="category-label">
+                <span class="en">Humanitarian Action No. 1</span>
+                <span class="sr">Хуманитарна акција бр. 1</span>
+            </span>
+
+            <h2>
+                <span class="en">
+                    Winter Clothing for a Family with a Son in Prilužje
+                </span>
+                <span class="sr">
+                    Зимска одећа за породицу са сином у Прилужју
+                </span>
+            </h2>
+
+            <p>
+                <span class="en">
+                    Photographs documenting our first clothing purchase
+                    for a family with a young son in Prilužje, Kosovo.
+                </span>
+                <span class="sr">
+                    Фотографије наше прве куповине одеће за породицу
+                    са малим сином у Прилужју на Косову.
+                </span>
+            </p>
+        </div>
+
+        <div class="photo-grid">
+
+            <figure class="photo-card">
+                <a href="images/gallery/Clothes1.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="images/gallery/Clothes1.jpeg"
+                         alt="Winter clothing purchased for a family in Prilužje">
+                </a>
+                <figcaption>
+                    <span class="en">Winter clothing donation</span>
+                    <span class="sr">Донација зимске одеће</span>
+                </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <a href="images/gallery/Clothes2.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="images/gallery/Clothes2.jpeg"
+                         alt="Clothing purchased for a family">
+                </a>
+                <figcaption>
+                    <span class="en">Clothing for the family</span>
+                    <span class="sr">Одећа за породицу</span>
+                </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <a href="images/gallery/Clothes3.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="images/gallery/Clothes3.jpeg"
+                         alt="Humanitarian clothing purchase">
+                </a>
+                <figcaption>
+                    <span class="en">Our first humanitarian action</span>
+                    <span class="sr">Наша прва хуманитарна акција</span>
+                </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <a href="images/gallery/Clothes4.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="images/gallery/Clothes4.jpeg"
+                         alt="Winter clothing donation">
+                </a>
+                <figcaption>
+                    <span class="en">Supporting a family in Kosovo</span>
+                    <span class="sr">Подршка породици на Косову</span>
+                </figcaption>
+            </figure>
+
+        </div>
+    </section>
+
+
+    <!-- RECEIPTS CATEGORY -->
+    <section id="receipts" class="media-section">
+
+        <div class="category-heading">
+            <span class="category-label">
+                <span class="en">Financial Transparency</span>
+                <span class="sr">Финансијска транспарентност</span>
+            </span>
+
+            <h2>
+                <span class="en">
+                    Winter Clothing for a Family with a Son in Prilužje
+                </span>
+                <span class="sr">
+                    Зимска одећа за породицу са сином у Прилужју
+                </span>
+            </h2>
+
+            <p>
+                <span class="en">
+                    The following receipts document the purchases
+                    made for this humanitarian action. We believe
+                    in transparency and accountability for every donation.
+                </span>
+                <span class="sr">
+                    Следећи рачуни документују куповине обављене
+                    у оквиру ове хуманитарне акције. Верујемо у
+                    транспарентност и одговорно управљање сваком донацијом.
+                </span>
+            </p>
+        </div>
+
+        <div class="receipt-list">
+
+            <!-- H&M RECEIPT -->
+            <article class="receipt-card">
+
+                <div class="receipt-icon">🧾</div>
+
+                <h3>H&M</h3>
+
+                <p>
+                    <span class="en">Clothing purchase receipt</span>
+                    <span class="sr">Рачун за куповину одеће</span>
+                </p>
+
+                <div class="receipt-actions">
+                    <a href="images/gallery/receipts/HMReceipt.pdf"
+                       target="_blank" rel="noopener">
+                        <span class="en">View PDF</span>
+                        <span class="sr">Погледај PDF</span>
+                    </a>
+
+                    <a href="images/gallery/receipts/HMReceipt.pdf"
+                       download>
+                        <span class="en">Download</span>
+                        <span class="sr">Преузми</span>
+                    </a>
+                </div>
+
+                <iframe
+                    class="pdf-preview"
+                    src="images/gallery/receipts/HMReceipt.pdf"
+                    title="H&M receipt PDF">
+                    Your browser cannot display this PDF.
+                    <a href="images/gallery/receipts/HMReceipt.pdf">
+                        Open the H&M receipt
+                    </a>.
+                </iframe>
+
+            </article>
+
+
+            <!-- C&A RECEIPT -->
+            <article class="receipt-card">
+
+                <div class="receipt-icon">🧾</div>
+
+                <h3>C&amp;A</h3>
+
+                <p>
+                    <span class="en">Clothing purchase receipt</span>
+                    <span class="sr">Рачун за куповину одеће</span>
+                </p>
+
+                <div class="receipt-actions">
+                    <a href="images/gallery/receipts/CAReceipt.pdf"
+                       target="_blank" rel="noopener">
+                        <span class="en">View PDF</span>
+                        <span class="sr">Погледај PDF</span>
+                    </a>
+
+                    <a href="images/gallery/receipts/CAReceipt.pdf"
+                       download>
+                        <span class="en">Download</span>
+                        <span class="sr">Преузми</span>
+                    </a>
+                </div>
+
+                <iframe
+                    class="pdf-preview"
+                    src="images/gallery/receipts/CAReceipt.pdf"
+                    title="C&A receipt PDF">
+                    Your browser cannot display this PDF.
+                    <a href="images/gallery/receipts/CAReceipt.pdf">
+                        Open the C&A receipt
+                    </a>.
+                </iframe>
+
+            </article>
+
+        </div>
+    </section>
+
+
+    <a class="back-link" href="index.html">
+        <span class="en">← Back to Deca Kosova homepage</span>
+        <span class="sr">← Назад на почетну страницу Деца Косова</span>
+    </a>
+
+</main>
+
+<footer>
+    <p>
+        <span class="en">© 2026 Deca Kosova • Children of Kosovo</span>
+        <span class="sr">© 2026 Deca Kosova • Деца Косова</span>
+    </p>
+</footer>
+
+<script>
+function changeLanguage(lang) {
+    document.querySelectorAll('.en').forEach(el => {
+        el.style.display = lang === 'sr' ? 'none' : 'inline';
+    });
+
+    document.querySelectorAll('.sr').forEach(el => {
+        el.style.display = lang === 'sr' ? 'inline' : 'none';
+    });
+}
+
+changeLanguage('en');
+</script>
+
+</body>
+</html>
